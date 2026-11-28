@@ -48,6 +48,24 @@ Domains are matched exactly against `HTTP_HOST`; there is no wildcard matching. 
 
 This is client-side translation, so it is useful for user experience and accessibility, not multilingual SEO. Search engines normally index the original language.
 
+## Preventing translation of specific content
+
+Use `class="notranslate"` on a normal HTML element to keep its text unchanged. It is **not** a custom `<notranslate>` tag.
+
+```html
+<p>Translate this sentence.</p>
+
+<span class="notranslate">Order number: AB-123</span>
+
+<div class="notranslate">
+  Brand names, legal text, code samples, and other content that must stay as-is.
+</div>
+```
+
+The browser Google Translate element used by this plugin respects this class. The private continued plugin documents the same convention in its translation editor, and the `mtranslate` backend HTML API also skips text nodes whose parent or any ancestor has a class containing `notranslate`. Wrapping a block protects all nested text.
+
+Plain text translation has no HTML structure, so it cannot skip content this way. See `notranslate.md` for more examples, including the block editor and PHP templates.
+
 ## Manual frontend wiring for this version
 
 The open version includes the settings UI and `js/domain-translate.js`, but it does **not** automatically enqueue the scripts or print the translate element. Add this to your theme's `functions.php` if you want to use this repository directly:
