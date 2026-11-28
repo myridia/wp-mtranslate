@@ -1,0 +1,44 @@
+.skiptranslate {
+  display:none !important;
+  visibility:false;};
+
+.goog-te-banner-frame.skiptranslate {
+  display: none !important;
+    } 
+body{
+    top: 0px !important; 
+}
+
+.column-mtranslate {
+    width: 100px;
+}
+
+
+.pre {
+  overflow: auto; /* or overflow: scroll; */
+  max-width: 100%; /* Important for responsiveness */
+}
+
+.code {
+  white-space: pre; /* or white-space: pre-wrap; or white-space: pre-line; */
+  display: block; /* Ensures proper width calculation */
+}
+
+.label {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.left_align {
+    background-color:red;
+}
+
+.left_align .submit {
+    display:inline;
+    float:left;
+    margin-right:15px;
+}
+
+.clear {
+    clear:both;
+}
